@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro Timer - Gestión del Tiempo</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-clock"></i> Pomodoro Timer</h1>
+            <p class="subtitle">Técnica Pomodoro para mejorar tu productividad</p>
+        </header>
+
+        <main>
+            <div class="pomodoro-app">
+                <div class="timer-display">
+                    <div class="timer" id="timer">25:00</div>
+                    <div class="session-type" id="sessionType">Sesión de Trabajo</div>
+                    <div class="session-counter" id="sessionCounter">
+                        <i class="fas fa-check-circle"></i> Sesiones completadas: <span id="completedSessions">0</span>/4
+                    </div>
+                </div>
+
+                <div class="timer-controls">
+                    <button id="startBtn" class="btn btn-primary">
+                        <i class="fas fa-play"></i> Iniciar
+                    </button>
+                    <button id="pauseBtn" class="btn btn-secondary" disabled>
+                        <i class="fas fa-pause"></i> Pausar
+                    </button>
+                    <button id="resetBtn" class="btn btn-secondary">
+                        <i class="fas fa-redo"></i> Reiniciar
+                    </button>
+                    <button id="skipBtn" class="btn btn-secondary">
+                        <i class="fas fa-forward"></i> Saltar
+                    </button>
+                </div>
+
+                <div class="configuration">
+                    <h2><i class="fas fa-cog"></i> Configuración</h2>
+                    
+                    <div class="settings-grid">
+                        <div class="setting-item">
+                            <label for="workTime">Trabajo (minutos)</label>
+                            <div class="input-group">
+                                <button class="btn-decrement" data-target="workTime">-</button>
+                                <input type="number" id="workTime" min="1" max="60" value="25">
+                                <button class="btn-increment" data-target="workTime">+</button>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <label for="shortBreak">Descanso Corto (minutos)</label>
+                            <div class="input-group">
+                                <button class="btn-decrement" data-target="shortBreak">-</button>
+                                <input type="number" id="shortBreak" min="1" max="30" value="5">
+                                <button class="btn-increment" data-target="shortBreak">+</button>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <label for="longBreak">Descanso Largo (minutos)</label>
+                            <div class="input-group">
+                                <button class="btn-decrement" data-target="longBreak">-</button>
+                                <input type="number" id="longBreak" min="1" max="60" value="15">
+                                <button class="btn-increment" data-target="longBreak">+</button>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <label for="sessionsBeforeLongBreak">Sesiones antes de descanso largo</label>
+                            <div class="input-group">
+                                <button class="btn-decrement" data-target="sessionsBeforeLongBreak">-</button>
+                                <input type="number" id="sessionsBeforeLongBreak" min="1" max="10" value="4">
+                                <button class="btn-increment" data-target="sessionsBeforeLongBreak">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button id="saveSettings" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Guardar Configuración
+                    </button>
+                </div>
+
+                <div class="info-section">
+                    <div class="info-card">
+                        <h3><i class="fas fa-lightbulb"></i> ¿Qué es la Técnica Pomodoro?</h3>
+                        <p>La Técnica Pomodoro es un método de gestión del tiempo desarrollado por Francesco Cirillo a finales de los 1980s. El método utiliza un temporizador para dividir el trabajo en intervalos, tradicionalmente de 25 minutos de duración, separados por breves descansos.</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><i class="fas fa-list-ol"></i> Pasos básicos</h3>
+                        <ol>
+                            <li>Elige una tarea a realizar</li>
+                            <li>Configura el temporizador Pomodoro (25 minutos)</li>
+                            <li>Trabaja en la tarea hasta que suene el temporizador</li>
+                            <li>Toma un descanso corto (5 minutos)</li>
+                            <li>Cada 4 Pomodoros, toma un descanso más largo (15-30 minutos)</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Proyecto 21: Pomodoro Timer | Técnica de productividad | <span id="currentYear"></span></p>
+        </footer>
+    </div>
+
+    <audio id="timerSound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-alarm-digital-clock-beep-989.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
